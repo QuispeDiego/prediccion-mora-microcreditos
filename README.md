@@ -69,3 +69,19 @@ prediccion-mora-microcreditos/
    1. `01_problema_y_eda.ipynb`
    2. `02_calidad_y_preparacion.ipynb` → genera `data/processed/creditos_limpio.csv`
    3. `03_modelado_y_evaluacion.ipynb` → usa el archivo generado por el notebook 02
+
+## Técnica adicional — integrante 2 (TF1)
+
+El notebook 05 ajusta imputación por mediana, escalado y K-Means únicamente en train (10 836 créditos); validation comprende 3 031 créditos de abril a septiembre de 2024. Se comparan K=2 a 8 con semilla 42: **K=2**, Silhouette **0,2746** e inercia **72 092,20**. PCA explica **50,89 %** en dos componentes. Los segmentos de menor y mayor escala presentan mora de **10,68 % y 2,98 %** en validation. La segmentación sirve para describir perfiles y auditar errores, no para aprobar automáticamente. Se guarda `models/segmentos.joblib` con variables, preprocesador y K-Means; su recarga reproduce las asignaciones.
+
+## Análisis de errores — integrante 2 (TF1)
+
+El notebook 06 usa exclusivamente validation y el modelo `final-TF1`, sin reentrenarlo, con umbral **0,26** leído de configuración: **156 VP, 2 587 VN, 177 FP y 111 FN**; recall **58,43 %**, precisión **46,85 %** y FNR **41,57 %**. Normal concentra **56/59** morosos no detectados. El cluster 1 tiene FNR **19/22 (86,36 %)**, con pocos casos; el cluster 0 concentra **92/111 FN**. Los FN tienen score mediano 581 y atraso mediano 0, frente a 454,5 y 63,5 en VP. Ejecutar 05 antes de 06; ambos conservan salidas y gráficos internos. Se utilizó scikit-learn **1.7.2**, compatible con el modelo guardado.
+
+## Limitaciones — integrante 2 (TF1)
+
+Datos sintéticos, créditos de clientes repetidos, sensibilidad de K-Means a extremos e imputación del score y grupos con pocos morosos limitan las conclusiones. Validation no es una evaluación independiente si se usó para seleccionar el modelo o umbral. No se utiliza test. Ingresos inflados y choques como El Niño son hipótesis sin medición suficiente para atribuir causas.
+
+## Declaración de uso de IA — integrante 2 (TF1)
+
+Se utilizó asistencia de IA para implementación, ejecución, verificación y redacción de los notebooks 05 y 06 y de estas secciones. Las cifras provienen de las ejecuciones conservadas; se diferenciaron resultados observados e hipótesis. El modelo supervisado final no fue modificado ni reentrenado.
